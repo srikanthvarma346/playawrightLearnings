@@ -1,5 +1,5 @@
 import{test,expect,Page} from '@playwright/test'
-async function SelectDate(page:Page,targetMonth:String,targetdate:String,targetyear:String,isFuture:Boolean){
+async function SelectDate(page:Page,targetMonth:String,targetday:String,targetyear:String,isFuture:Boolean){
 while(true){
 const currentMonth = await page.locator('.ui-datepicker-month').innerText();
 const currentYear = await page.locator('.ui-datepicker-year').innerText();
@@ -17,14 +17,19 @@ if(isFuture){
 }
 //select date.....
 const dates = await page.locator("table.ui-datepicker-calendar td").all();
+
+/*
 for (const date of dates){
 const dayText = await date.innerText();
 if(dayText === targetdate){
     await date.click();
     break;
+
 }
 
 }
+*/
+  await page.locator("table.ui-datepicker-calendar td",{hasText:targetday}).first().click()
 
 
 
@@ -41,14 +46,14 @@ await expect(datepicker).toBeVisible();
 //click on DateInputField....
 await datepicker.click()
 //Target date(Past/future)
-const targetyear = '2024';
+const targetyear = '2030';
 const targetMonth = 'March';
-const targetdate = '15';
+const targetday= '15';
 //selectdate from calender..
 //calling reusable function to select date 
-await SelectDate(page,targetMonth,targetdate,targetyear,false);// past ==true //future=false
+await SelectDate(page,targetMonth,targetday,targetyear,true);// past ==true //future=false
 //Expected Date in the format...
-await expect(datepicker).toHaveValue("03/15/2024")//(mm/dd/yyyy)
+await expect(datepicker).toHaveValue("03/15/2030")//(mm/dd/yyyy)
 
 
 
