@@ -29,6 +29,7 @@ if(dayText === targetdate){
 
 }
 */
+//single statement Alternative..//
   await page.locator("table.ui-datepicker-calendar td",{hasText:targetday}).first().click()
 
 
